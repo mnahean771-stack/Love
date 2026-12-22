@@ -63,11 +63,11 @@ notes:["Your smile is my favorite notification.","You’re someone I never want 
 // ----- QUIZ: edit questions, answers and reactions here -----
 // each line: ["Answer","Reaction"]
 quiz:[
-{q:"Level 1 · The number code",p:"2, 4, 8, 16, ? Which number unlocks the first heart?",a:[["18","Not quite! Look for the number that doubles each time."],["24","Close, but the pattern doubles."],["32","Correct! Every number doubles. First heart unlocked! 💗"],["30","Try again. Follow the doubling pattern."]],correct:2,reward:"You unlocked a secret heart message: “Every little moment with you adds up to something special.” ❤️"},
-{q:"Level 2 · The love equation",p:"If ❤️ + ❤️ = 10 and ❤️ + ⭐ = 13, what is ⭐?",a:[["3","Correct! 10 + 3 = 13. You cracked the code! ⭐"],["5","Not quite. One heart is worth 5."],["8","Try subtracting the value of one heart from 13."],["13","A little too high. Try again!"]],correct:0,reward:"You unlocked a tiny treasure: “You make even ordinary game nights feel magical.” 🎁"},
-{q:"Level 3 · The final pattern",p:"🎮 🌟 🎮 🌟 🎮 __ What comes next?",a:[["❤️","Not this time. Look at the symbols repeating."],["🌟","Correct! The pattern alternates game, star, game, star. Final key unlocked! 🔑"],["🎮","Almost! The symbols take turns."],["🎁","Nice guess, but follow the repeating pattern."]],correct:1,reward:"Final door unlocked! “My favorite part of every game is getting to share the moment with you.” ❤️"}
+{q:"Level 1 · The number code",p:"Your heart is loading… 2, 4, 8, 16, __. What number completes the combo?",a:[["18","Not quite! Look for the number that doubles each time."],["24","Close, but the pattern doubles."],["32","Correct! Every number doubles. First heart unlocked! 💗"],["30","Try again. Follow the doubling pattern."]],correct:2,reward:"You unlocked a secret heart message: “Every little moment with you adds up to something special.” ❤️"},
+{q:"Level 2 · The love equation",p:"Two hearts make 10 points. One heart plus one star makes 13. How many points is the star worth?",a:[["3","Correct! 10 + 3 = 13. You cracked the code! ⭐"],["5","Not quite. One heart is worth 5."],["8","Try subtracting the value of one heart from 13."],["13","A little too high. Try again!"]],correct:0,reward:"You unlocked a tiny treasure: “You make even ordinary game nights feel magical.” 🎁"},
+{q:"Level 3 · The final pattern",p:"Our duo combo goes 🎮 🌟 🎮 🌟 🎮 __. Which symbol completes the pattern?",a:[["❤️","Not this time. Look at the symbols repeating."],["🌟","Correct! The pattern alternates game, star, game, star. Final key unlocked! 🔑"],["🎮","Almost! The symbols take turns."],["🎁","Nice guess, but follow the repeating pattern."]],correct:1,reward:"Final door unlocked! “My favorite part of every game is getting to share the moment with you.” ❤️"}
 ],
-quizEnd:"Maybe it’s just a game to everyone else, but the moments we share mean something special to me. ❤️",
+quizEnd:"You cleared every level! But my favourite reward isn’t a score or a trophy — it’s getting to share little moments with you, Lamha. ❤️",
 ask:"Will you be mine? ❤️",
 letter:"Hi Lamha,\n\nI made this little website just for you. I wanted to give you a small surprise and make you smile.\n\nI really enjoy the time we spend together, especially the moments when we play and talk. You make those moments feel special to me.\n\nThank you for being in my life. I hope this surprise makes you happy.\n\nWith love,\nRatul",
 photos:[] // add "data:image/jpeg;base64,..." strings
@@ -119,8 +119,41 @@ function go(i){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];a
 const next=(t='Continue')=>btn(t,()=>go(at+1));
 function floaters(a,icons,count,hit){for(let i=0;i<count;i++){const b=btn(icons[i%icons.length],()=>hit(b,i),'float',a);const move=()=>{b.style.left=R()*82+'%';b.style.top=R()*85+'%'};move();every(move,1900+R()*800)}}
 const S=[
-()=>{el('h1',`Hey ${C.her}! ❤️`);el('p','A tiny surprise, a few silly challenges, and one question from Ratul… 💌');const g=btn('🎁',open,'big');btn('Open your surprise 💝',open);function open(){init();if(!playing)$('#mb').click();g.textContent='💖';burst(W/2,H/2,90);later(()=>go(2),1100)}},
-()=>go(2),
+()=>{el('h1',`Hey ${C.her}! ❤️`);el('p','A tiny surprise, a few silly challenges, and one question from Ratul… 💌');const g=btn('🎁',open,'big');btn('Open your surprise 💝',open);function open(){init();if(!playing)$('#mb').click();g.textContent='💖';burst(W/2,H/2,90);later(()=>go(1),1100)}},
+()=>{
+  let page=0;
+  const pages=[
+    {tag:"A tiny story · Page 1",title:"Just one more game… 🎮",body:"It started like any other game. Two players joined the same world, ready for a little fun. Neither knew that a simple match could become a favourite memory."},
+    {tag:"A tiny story · Page 2",title:"The best part wasn’t winning 💗",body:"There were funny moments, unexpected fails, playful teasing, and those little conversations between matches. Somehow, even an ordinary day felt brighter."},
+    {tag:"A tiny story · Page 3",title:"Then someone became special ✨",body:"One player started looking forward to seeing the other online. Not just for the game, but for the smile, the laughs, and the feeling of being together. That someone is you, Lamha."}
+  ];
+  el('div','📖 A little story for you','count');
+  const tag=el('p',pages[0].tag,'count');
+  const title=el('h1',pages[0].title);
+  const body=el('p',pages[0].body,'card');
+  const progress=el('div','','bar');
+  const fill=el('i','','',progress);fill.style.width='33%';
+  const action=btn('Next page 💌',advance);
+  function advance(){
+    page++;
+    if(page>=pages.length){
+      app.innerHTML='';
+      el('h1','And that’s why I made this… ❤️');
+      el('p','A little game, a little story, and a small surprise made especially for you.');
+      burst(W/2,H/2,55,['💗','✨','🌹']);
+      next('Let’s play together');
+      return;
+    }
+    tag.textContent=pages[page].tag;
+    title.textContent=pages[page].title;
+    body.textContent=pages[page].body;
+    fill.style.width=((page+1)/pages.length*100)+'%';
+    action.textContent=page===pages.length-1?'Finish the story ❤️':'Next page 💌';
+    burst(W/2,H/2,12,['💗','✨']);
+  }
+  const hint=el('p','P.S. This story is still being written…','final');
+  action;
+},
 ()=>{el('h1','Your heart universe');const m=el('p','Tap the floating hearts — each one has a little message for you 💗','card');floaters(el('div','','area'),['💖','❤️','💗','💕','💘'],C.notes.length,(b,i)=>{m.textContent=C.notes[i];burst(W/2,H/2,15)});next('Play a game')},
 ()=>{let c=0;el('h1','Catch my heart');const m=el('p','Catch 10 hearts before they float away! Ready? 💨');const a=el('div','','area');floaters(a,['❤️'],6,()=>{c++;tone(400+c*60);m.textContent=c+'/10  '+C.notes[c%10];if(c==10){a.remove();m.textContent='Congratulations! You just collected 10 reasons to smile. ❤️';burst(W/2,H/2,80);next()}})},
 ()=>{let q=0,unlocked=[];el('h1','The little game challenge');el('p','Three quick brain-teasers. Get one right to unlock a surprise! 🧩');const k=el('div','','card quiz');(function ask(){k.innerHTML='';const item=C.quiz[q],bar=el('div','','bar',k);el('i','','',bar).style.width=(q/C.quiz.length*100)+'%';el('p',`Puzzle ${q+1} of ${C.quiz.length}`,'count',k);el('p',item.q,'ques',k);el('p',item.p,'',k);const r=el('div','','opts',k),m=el('p','','',k);let done=false;item.a.forEach(([t,re],idx)=>{btn(t,()=>{if(done)return;const ok=idx===item.correct;m.textContent=re;el('div',ok?'💖':'🤔','face',m);if(ok){done=true;bar.firstChild.style.width=((q+1)/C.quiz.length*100)+'%';unlocked.push(item.reward);el('p',item.reward,'final',k);burst(W/2,H*.65,24,['💖','⭐','✨','🎁']);tone(760,.2,.2);btn(q<C.quiz.length-1?'Unlock next puzzle':'Open your final reward',()=>{q++;if(q<C.quiz.length)ask();else{k.innerHTML='';el('h1','You solved them all! 🏆','',k);el('p','Three puzzles, three little surprises.','',k);unlocked.forEach(t=>el('p',t,'final',k));el('p',C.quizEnd,'final',k);burst(W/2,H/3,90,['🎮','🏆','✨','💖']);[523,659,784,1047].forEach((f,j)=>later(()=>tone(f,.6,.25),j*130));next('Continue');}},'',k)}else{tone(220,.2,.12);burst(W/2,H*.7,8,['🤔','✨']);}},'soft',r)});})();},

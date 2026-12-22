@@ -22,7 +22,7 @@ button{font:700 1rem Nunito,sans-serif;border:0;border-radius:99px;padding:13px 
 .card{background:var(--card);border-radius:18px;padding:20px;width:min(100%,460px);backdrop-filter:blur(8px)}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .meter{font-size:8rem;line-height:1.1;background:linear-gradient(0deg,var(--pink) var(--v,0%),var(--card) var(--v,0%));-webkit-background-clip:text;color:transparent}
-.letter{font-family:'Dancing Script',cursive;font-size:1.35rem;white-space:pre-wrap;text-align:left;background:#fff6ea;color:#4a0a26}
+.letter{font-family:Nunito,sans-serif;font-size:1rem;line-height:1.85;white-space:pre-wrap;text-align:left;background:#fff6ea;color:#4a0a26}
 #music{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:9;display:flex;gap:6px;align-items:center}
 #music button{padding:8px 14px}#music input{width:70px}
 input,textarea{font:inherit;padding:10px;border-radius:12px;border:0;width:100%}
@@ -37,7 +37,7 @@ button{transition:filter .2s,scale .2s}button:not(.float,.big,.env){background-i
 .float.heart{background:var(--heart) center/contain no-repeat;filter:drop-shadow(0 8px 10px #0008) drop-shadow(0 0 10px #ff5c93)}
 .float.balloon{height:70px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 26%,#fff 0 5%,#ffffff88 9%,var(--c) 34%,#4a0726 100%);box-shadow:inset -6px -9px 16px #0005,0 12px 20px #0006}
 .float.balloon:after{content:'';position:absolute;left:50%;top:100%;width:1px;height:38px;background:#fff9;rotate:6deg}
-.letter{background:repeating-linear-gradient(#0000 0 33px,#a0526022 34px),radial-gradient(circle,#fffaf0 55%,#ecd2a8);border:8px double #b8862f;border-radius:6px;font-size:1.45rem;animation:unfold 1.1s both!important}@keyframes unfold{from{transform:perspective(700px) rotateX(-85deg);transform-origin:top;opacity:0}}
+.letter{background:linear-gradient(145deg,#fffdf8,#fff3e8);border:1px solid #d8b98b;border-radius:16px;font-family:Nunito,sans-serif;font-size:1rem;line-height:1.85;padding:22px;text-align:left;animation:unfold 1.1s both!important}@keyframes unfold{from{transform:perspective(700px) rotateX(-85deg);transform-origin:top;opacity:0}}
 .env{position:relative;width:260px;height:170px;border-radius:8px;background:linear-gradient(32deg,#f3d9b8 49.5%,#0000 50%),linear-gradient(-32deg,#eccba3 49.5%,#0000 50%),#dcb68c;perspective:600px}
 .env:before{content:'';position:absolute;inset:0 0 40%;background:#f8e3c6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s}
 .env:after{content:'♥';position:absolute;left:104px;top:76px;width:52px;height:52px;border-radius:50%;font:28px/52px serif;color:#ffd9d9;background:radial-gradient(circle at 35% 30%,#d9355f,#6e0b28);transition:opacity .3s}
@@ -58,8 +58,7 @@ body[data-s='13']{background-image:radial-gradient(1px 1px at 20% 30%,#fff,#0000
 <main id="app"></main>
 <script>
 // ===== Change your details here =====
-const C={her:"LAMHA",me:"RATUL",
-story:["A little story…","We met through a game, just like any other players…","But our conversations became my favorite part of logging in.","Somehow, a game turned into a lovely memory I never want to forget.","And I’m really glad our paths crossed. ❤️"],
+const C={her:"Lamha",me:"Ratul",
 notes:["Your smile is my favorite notification.","You’re someone I never want to lose.","Life feels a little more beautiful with you.","You make ordinary days shine.","Talking to you is my favorite part.","Your laugh is my favorite sound.","You are wonderfully you.","I’m lucky to know you.","You make me want to be better.","My heart smiles when you appear."],
 // ----- QUIZ: edit questions, answers and reactions here -----
 // each line: ["Answer","Reaction"]
@@ -70,18 +69,38 @@ quiz:[
 ],
 quizEnd:"Maybe it’s just a game to everyone else, but the moments we share mean something special to me. ❤️",
 ask:"Will you be mine? ❤️",
-letter:"Hey, my favorite person…\n\nI might not always know how to express my feelings perfectly, but I wanted to create something special just for you.\n\nYou make ordinary moments feel extraordinary.\n\nYour smile, your presence, and even the smallest things about you make you special to me.\n\nI don’t know what tomorrow holds, but I’m genuinely happy to have you in my life.\n\nThis little website took time to make, but seeing you smile would make every second worth it.\n\nNever forget how special you are to me.\n\nWith all my heart,",
+letter:"Hi Lamha,\n\nI made this little website just for you. I wanted to give you a small surprise and make you smile.\n\nI really enjoy the time we spend together, especially the moments when we play and talk. You make those moments feel special to me.\n\nThank you for being in my life. I hope this surprise makes you happy.\n\nWith love,\nRatul",
 photos:[] // add "data:image/jpeg;base64,..." strings
 };
 const $=s=>document.querySelector(s),app=$('#app'),R=Math.random,pick=a=>a[R()*a.length|0];
 let timers=[];const later=(f,t)=>timers.push(setTimeout(f,t)),every=(f,t)=>timers.push(setInterval(f,t));
-// sound (generated in the browser)
+// Original romantic instrumental melody, synthesized in the browser (no copyrighted song).
 let ac,out,playing=0,n=0;
 function init(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext);out=ac.createGain();out.gain.value=$('#vol').value;out.connect(ac.destination)}ac.resume()}
-function tone(f,d=.2,v=.3){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)}
-const ch=[[262,330,392,494],[220,262,330,392],[175,220,262,330],[196,247,294,392]];
-setInterval(()=>{if(!playing)return;const c=ch[(n/8|0)%4],s=n%8;tone(c[[0,1,2,3,2,1,2,1][s]]*2,1.8,.1);if(!s){c.forEach(f=>tone(f,4,.05));tone(c[0]/2,4,.12)}n++},480);
-$('#mb').onclick=()=>{init();playing^=1;$('#mb').textContent=playing?'Pause music':'Play music'};
+function tone(f,d=.2,v=.3,type='sine'){
+  if(!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type=type;o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+.035);
+  g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(out);o.start(t);o.stop(t+d+.03);
+}
+const ch=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
+const melody=[
+  [523.25,587.33,659.25,587.33,523.25,392,440,523.25],
+  [493.88,523.25,587.33,659.25,587.33,523.25,440,392],
+  [440,523.25,587.33,523.25,440,392,349.23,392],
+  [392,440,493.88,523.25,493.88,440,392,329.63]
+];
+setInterval(()=>{
+  if(!playing||!ac)return;
+  const bar=(n/8|0)%4,step=n%8,c=ch[bar];
+  tone(melody[bar][step],.72,.095,'triangle');
+  if(step%2===0)tone(c[(step/2)%4]*2,.95,.035,'sine');
+  if(step===0){tone(c[0]/2,2.7,.075,'sine');c.forEach(f=>tone(f,2.4,.018,'sine'))}
+  n++;
+},390);
+$('#mb').onclick=()=>{init();playing^=1;$('#mb').textContent=playing?'Pause melody':'Play romantic melody'};
 $('#vol').oninput=e=>{if(out)out.gain.value=e.target.value};
 // particles
 const svg="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92' width='100' height='92'><defs><radialGradient id='g' cx='32%' cy='26%' r='80%'><stop offset='0' stop-color='#ffd0df'/><stop offset='.3' stop-color='#ff4d86'/><stop offset='1' stop-color='#7a0430'/></radialGradient></defs><path d='M50 90C20 68 2 50 2 28 2 12 14 2 28 2c10 0 18 6 22 14C54 8 62 2 72 2c14 0 26 10 26 26 0 22-18 40-48 62z' fill='url(#g)'/><ellipse cx='27' cy='21' rx='13' ry='8' fill='#fff' opacity='.55' transform='rotate(-32 27 21)'/></svg>"),heart=new Image();heart.src=svg;
@@ -100,24 +119,25 @@ function go(i){timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[];a
 const next=(t='Continue')=>btn(t,()=>go(at+1));
 function floaters(a,icons,count,hit){for(let i=0;i<count;i++){const b=btn(icons[i%icons.length],()=>hit(b,i),'float',a);const move=()=>{b.style.left=R()*82+'%';b.style.top=R()*85+'%'};move();every(move,1900+R()*800)}}
 const S=[
-()=>{el('h1',`Hey ${C.her}! ❤️`);el('p','Someone has made something special just for you…');const g=btn('🎁',open,'big');btn('Open your surprise 💝',open);function open(){init();if(!playing)$('#mb').click();g.textContent='💖';burst(W/2,H/2,90);later(()=>go(1),1100)}},
-()=>{let i=0;const h=el('h1',C.story[0]);btn('Tell me more',()=>{if(++i<C.story.length){h.textContent=C.story[i];burst(W/2,H/2,15)}else go(2)})},
-()=>{el('h1','Your heart universe');const m=el('p','Tap a heart to find its message','card');floaters(el('div','','area'),['💖','❤️','💗','💕','💘'],C.notes.length,(b,i)=>{m.textContent=C.notes[i];burst(W/2,H/2,15)});next('Play a game')},
-()=>{let c=0;el('h1','Catch my heart');const m=el('p','Collect 10 hearts');const a=el('div','','area');floaters(a,['❤️'],6,()=>{c++;tone(400+c*60);m.textContent=c+'/10  '+C.notes[c%10];if(c==10){a.remove();m.textContent='Congratulations! You just collected 10 reasons to smile. ❤️';burst(W/2,H/2,80);next()}})},
-()=>{let q=0,unlocked=[];el('h1','The little game challenge');el('p','Solve 3 quick puzzles to unlock your surprises. 🧩');const k=el('div','','card quiz');(function ask(){k.innerHTML='';const item=C.quiz[q],bar=el('div','','bar',k);el('i','','',bar).style.width=(q/C.quiz.length*100)+'%';el('p',`Puzzle ${q+1} of ${C.quiz.length}`,'count',k);el('p',item.q,'ques',k);el('p',item.p,'',k);const r=el('div','','opts',k),m=el('p','','',k);let done=false;item.a.forEach(([t,re],idx)=>{btn(t,()=>{if(done)return;const ok=idx===item.correct;m.textContent=re;el('div',ok?'💖':'🤔','face',m);if(ok){done=true;bar.firstChild.style.width=((q+1)/C.quiz.length*100)+'%';unlocked.push(item.reward);el('p',item.reward,'final',k);burst(W/2,H*.65,24,['💖','⭐','✨','🎁']);tone(760,.2,.2);btn(q<C.quiz.length-1?'Unlock next puzzle':'Open your final reward',()=>{q++;if(q<C.quiz.length)ask();else{k.innerHTML='';el('h1','You solved them all! 🏆','',k);el('p','Three puzzles, three little surprises.','',k);unlocked.forEach(t=>el('p',t,'final',k));el('p',C.quizEnd,'final',k);burst(W/2,H/3,90,['🎮','🏆','✨','💖']);[523,659,784,1047].forEach((f,j)=>later(()=>tone(f,.6,.25),j*130));next('Continue');}},'',k)}else{tone(220,.2,.12);burst(W/2,H*.7,8,['🤔','✨']);}},'soft',r)});})();},
-()=>{el('h1','Pop the love balloons');const m=el('p','One of them is golden…');const a=el('div','','area');floaters(a,['🎈','🎈','🎈','🎈','🎈','🎈','🎈','🌟'],8,(b,i)=>{b.remove();tone(900,.08,.5);burst(W/2,H/2,25);if(i==7){m.textContent='You found the most special surprise of all. ❤️';burst(W/2,H/3,90);next()}else m.textContent=C.notes[i]})},
-()=>{el('h1','Unlock my heart');el('p','Tap the hearts in order: small, medium, big');let s=0;const r=el('div','','row'),m=el('p','🔒');[[2,'3.5rem'],[0,'1.5rem'],[1,'2.5rem']].forEach(([v,f])=>{btn('❤️',()=>{if(v==s){s++;tone(500+v*150)}else s=0;m.textContent=s?'💗'.repeat(s):'🔒 Try again';if(s==3){r.remove();m.textContent='You just unlocked something that belongs to you… a special place in my heart. ❤️';burst(W/2,H/2,60);next()}},'soft',r).style.fontSize=f})},
-()=>{el('h1','How special are you?');const h=el('div','♥','meter'),m=el('p','0%');const b=btn('Measure it',()=>{b.remove();let v=0;every(()=>{if(v>140)return;v+=2;h.style.setProperty('--v',v+'%');m.textContent=v+'%';tone(200+v*3,.05,.1);if(v>140){m.textContent='Oh no, this is far too much love to measure! ❤️';burst(W/2,H/2,120);next()}},50)})},
-()=>{el('h1','There is something I haven’t told you yet…');let i=0;const msg=['You’re more special to me than words can explain.',...C.notes.slice(2,5)],m=el('p','Tap the box','card');const g=btn('🎁',()=>{g.textContent='💌';m.textContent=msg[i++%msg.length];burst(W/2,H/2,30);if(i==1)next('I’m ready')},'big')},
+()=>{el('h1',`Hey ${C.her}! ❤️`);el('p','A tiny surprise, a few silly challenges, and one question from Ratul… 💌');const g=btn('🎁',open,'big');btn('Open your surprise 💝',open);function open(){init();if(!playing)$('#mb').click();g.textContent='💖';burst(W/2,H/2,90);later(()=>go(2),1100)}},
+()=>go(2),
+()=>{el('h1','Your heart universe');const m=el('p','Tap the floating hearts — each one has a little message for you 💗','card');floaters(el('div','','area'),['💖','❤️','💗','💕','💘'],C.notes.length,(b,i)=>{m.textContent=C.notes[i];burst(W/2,H/2,15)});next('Play a game')},
+()=>{let c=0;el('h1','Catch my heart');const m=el('p','Catch 10 hearts before they float away! Ready? 💨');const a=el('div','','area');floaters(a,['❤️'],6,()=>{c++;tone(400+c*60);m.textContent=c+'/10  '+C.notes[c%10];if(c==10){a.remove();m.textContent='Congratulations! You just collected 10 reasons to smile. ❤️';burst(W/2,H/2,80);next()}})},
+()=>{let q=0,unlocked=[];el('h1','The little game challenge');el('p','Three quick brain-teasers. Get one right to unlock a surprise! 🧩');const k=el('div','','card quiz');(function ask(){k.innerHTML='';const item=C.quiz[q],bar=el('div','','bar',k);el('i','','',bar).style.width=(q/C.quiz.length*100)+'%';el('p',`Puzzle ${q+1} of ${C.quiz.length}`,'count',k);el('p',item.q,'ques',k);el('p',item.p,'',k);const r=el('div','','opts',k),m=el('p','','',k);let done=false;item.a.forEach(([t,re],idx)=>{btn(t,()=>{if(done)return;const ok=idx===item.correct;m.textContent=re;el('div',ok?'💖':'🤔','face',m);if(ok){done=true;bar.firstChild.style.width=((q+1)/C.quiz.length*100)+'%';unlocked.push(item.reward);el('p',item.reward,'final',k);burst(W/2,H*.65,24,['💖','⭐','✨','🎁']);tone(760,.2,.2);btn(q<C.quiz.length-1?'Unlock next puzzle':'Open your final reward',()=>{q++;if(q<C.quiz.length)ask();else{k.innerHTML='';el('h1','You solved them all! 🏆','',k);el('p','Three puzzles, three little surprises.','',k);unlocked.forEach(t=>el('p',t,'final',k));el('p',C.quizEnd,'final',k);burst(W/2,H/3,90,['🎮','🏆','✨','💖']);[523,659,784,1047].forEach((f,j)=>later(()=>tone(f,.6,.25),j*130));next('Continue');}},'',k)}else{tone(220,.2,.12);burst(W/2,H*.7,8,['🤔','✨']);}},'soft',r)});})();},
+()=>{el('h1','Pop the love balloons');const m=el('p','Pop the balloons and find the golden one. Don’t blink! 🎈');const a=el('div','','area');floaters(a,['🎈','🎈','🎈','🎈','🎈','🎈','🎈','🌟'],8,(b,i)=>{b.remove();tone(900,.08,.5);burst(W/2,H/2,25);if(i==7){m.textContent='You found the most special surprise of all. ❤️';burst(W/2,H/3,90);next()}else m.textContent=C.notes[i]})},
+()=>{el('h1','Unlock my heart');el('p','A tiny heart-code challenge: tap small → medium → big 💞');let s=0;const r=el('div','','row'),m=el('p','🔒');[[2,'3.5rem'],[0,'1.5rem'],[1,'2.5rem']].forEach(([v,f])=>{btn('❤️',()=>{if(v==s){s++;tone(500+v*150)}else s=0;m.textContent=s?'💗'.repeat(s):'🔒 Try again';if(s==3){r.remove();m.textContent='You just unlocked something that belongs to you… a special place in my heart. ❤️';burst(W/2,H/2,60);next()}},'soft',r).style.fontSize=f})},
+()=>{el('h1','How special are you?');const h=el('div','♥','meter'),m=el('p','0%');const b=btn('Start the love meter 💓',()=>{b.remove();let v=0;every(()=>{if(v>140)return;v+=2;h.style.setProperty('--v',v+'%');m.textContent=v+'%';tone(200+v*3,.05,.1);if(v>140){m.textContent='Oh no, this is far too much love to measure! ❤️';burst(W/2,H/2,120);next()}},50)})},
+()=>{el('h1','There is something I haven’t told you yet…');let i=0;const msg=['You’re more special to me than words can explain.',...C.notes.slice(2,5)],m=el('p','Tap the gift to reveal a little message 🎁','card');const g=btn('🎁',()=>{g.textContent='💌';m.textContent=msg[i++%msg.length];burst(W/2,H/2,30);if(i==1)next('I’m ready')},'big')},
 ()=>{const h=el('h1','3');let c=3;every(()=>{c--;if(c>0){h.textContent=c;tone(440,.3)}else if(c==0)go(at+1)},1000)},
 ()=>{el('h1','I have one very important question…');el('div','🕯️ 🌹 💖 🌹 🕯️').style.fontSize='2.4rem';later(()=>{app.firstChild.textContent=C.ask;const r=el('div','','row');btn('Yes, I will ❤️',()=>go(at+1),'',r).style.fontSize='1.5rem';let d=0;const no=btn('No 🙈',dodge,'soft',r),m=el('p','');no.onpointerenter=e=>{if(e.pointerType=='mouse')dodge()};
 function dodge(){if(d>=6)return;d++;m.textContent=pick(['Oops! You missed me! 😂','Are you really sure? 🥺','Think about it one more time!','Catch me if you can! 🙈','Wait! Don’t break my heart!']);no.style.transform=`translate(${(R()-.5)*90}px,${130+R()*90}px) rotate(${(R()-.5)*40}deg)`;tone(300,.15);if(d==6){no.style.transform='';m.textContent='Okay, no more running. Your honest answer matters.';no.onclick=()=>{app.innerHTML='';el('h1','That’s okay');el('p','Thank you for being honest. You are still special, and your feelings matter.')}}}},2500)},
 ()=>{el('h1','You said yes! ❤️');el('p','You’ve just made me the happiest person in the world.');el('p','Thank you for being such a beautiful part of my life.');el('div','🧸💝').style.fontSize='4rem';let k=0;every(()=>{if(k++<12){burst(R()*W,R()*H/2,35,['🎊','🎈','🌹','💖','✨']);tone(150+R()*500,.4)}},400);next('Read my letter')},
-()=>{el('h1','A little letter from my heart…');const e=btn('✉️',()=>{e.remove();const k=el('div','','card letter'),t=Array.from(C.letter+'\n\n'+C.me+' ❤️');let i=0;every(()=>{if(i<t.length){k.textContent+=t[i++];if(i==t.length)next('One last thing')}},35)},'big')},
-()=>{el('h1','Under our stars');const f=btn('🌱',()=>{f.textContent='🌷';burst(W/2,H/2,30,['🌸','✨'])},'big');el('p','Tap to make it bloom');const k=el('div','','card'),i=el('input','','',k);i.placeholder='Type a wish…';btn('Send wish to the stars',()=>{if(i.value){i.value='';i.placeholder='Your wish is with the stars ✨';burst(W/2,H/2,50,['⭐','✨'])}},'soft',k);
+()=>{el('h1',`A note for ${C.her}`);const e=btn('✉️',()=>{e.remove();const k=el('div','','card letter'),t=Array.from(C.letter+'\n\n'+C.me+' ❤️');let i=0;every(()=>{if(i<t.length){k.textContent+=t[i++];if(i==t.length)next('One last thing')}},35)},'big')},
+()=>{el('h1','Under our stars');const f=btn('🌱',()=>{f.textContent='🌷';burst(W/2,H/2,30,['🌸','✨'])},'big');el('p','Tap the flower, make it bloom, then send a wish to the stars 🌷');const k=el('div','','card'),i=el('input','','',k);i.placeholder='Type a wish…';btn('Send wish to the stars',()=>{if(i.value){i.value='';i.placeholder='Your wish is with the stars ✨';burst(W/2,H/2,50,['⭐','✨'])}},'soft',k);
 if(C.photos.length){let p=0;const im=el('img');im.src=C.photos[0];every(()=>im.src=C.photos[++p%C.photos.length],3000)}
 btn('Heart fireworks',()=>{for(let t=0;t<6.3;t+=.15)P.push({x:W/2,y:H/2,vx:16*Math.sin(t)**3/3,vy:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/3,g:0,l:80,s:18,e:'💖'});tone(600,.6)});
-btn('💖',()=>{app.innerHTML='';el('div','💖','big');el('h1',`You are loved, ${C.her}`);btn('Start again',()=>go(0),'soft')},'soft')}
+let stars=0;const star=btn('Bonus: find 5 secret stars ⭐',()=>{stars++;star.textContent=`Secret stars found: ${stars}/5 ⭐`;burst(R()*W,R()*H,18,['⭐','✨','💖']);tone(620+stars*80,.18,.16,'triangle');if(stars>=5){star.textContent='You found them all! Your reward: one giant virtual hug from Ratul 🤗';star.disabled=true;burst(W/2,H/2,100,['⭐','💖','🌸','✨'])}},'soft');
+btn('💖',()=>{app.innerHTML='';el('div','💖','big');el('h1',`You are loved, ${C.her}`);},'soft')}
 ];
 go(0);
 </script>
